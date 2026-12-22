@@ -1,0 +1,12 @@
+/radar
+/tests/libradar.so
+/tests/radar_asan
+__pycache__/
+
+.DS_Store
+__pycache__/
+*.so
+*.dSYM/
+/radar
+/tests/radar_asan
+/network_chat.zip

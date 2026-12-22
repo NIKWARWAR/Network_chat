@@ -1,0 +1,64 @@
+python3 -m unittest discover -s tests -p test_unit.py -v
+test_expiration (test_unit.PeerTests.test_expiration) ... ok
+test_update (test_unit.PeerTests.test_update) ... ok
+test_encode (test_unit.ProtocolTests.test_encode) ... ok
+test_id (test_unit.ProtocolTests.test_id) ... ok
+test_invalid (test_unit.ProtocolTests.test_invalid) ... ok
+test_name (test_unit.ProtocolTests.test_name) ... ok
+test_pipe (test_unit.ProtocolTests.test_pipe) ... ok
+test_size (test_unit.ProtocolTests.test_size) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
+python3 -m unittest discover -s tests -p test_network.py -v
+test_broken (test_network.NetworkTests.test_broken) ... 
+Проверка 49500/UDP и 49500/TCP на 127.0.0.11
+Отправлено UDP и TCP, нет ответа TCP: b''
+Отправлено UDP и TCP, нет ответа TCP: b'garbage'
+Отправлено UDP и TCP, нет ответа TCP: b'ITTOP|1|HELLO|1205'
+TCP без LF: сервер закрыл соединение без ACK
+Онлайн: 0
+[Test / 1206] Still working
+Ответ: ITTOP|1|ACK|1205_1|Ivan|
+PID 9851: /exit, код 0, 0.114 с
+ok
+test_exchange (test_network.NetworkTests.test_exchange) ... До серии: (9857, 4056, 5, 2, 4) (9862, 4060, 5, 2, 4)
+После 100 MSG: (9857, 4056, 5, 2, 4) (9862, 4060, 5, 2, 4)
+PID 9862: /exit, код 0, 0.064 с
+PID 9857: /exit, код 0, 0.114 с
+ok
+test_hello (test_network.NetworkTests.test_hello) ... HELLO 3.003 с
+PID 9867: /exit, код 0, 0.032 с
+ok
+test_simultaneous (test_network.NetworkTests.test_simultaneous) ... Ожидание: (9896, 3900, 5, 2, 4)
+Приём: (9896, 4064, 6, 3, 4)
+Приём и отправка: (9896, 4064, 7, 4, 4)
+После обмена: (9896, 4064, 5, 2, 4)
+PID 9896: /exit, код 0, 0.064 с
+ok
+test_split_and_stop (test_network.NetworkTests.test_split_and_stop) ... PID 9901: /exit, код 0, 0.064 с
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 19.032s
+
+OK
+python3 tests/test_debugger.py -v
+test_threads (__main__.DebuggerTests.test_threads) ... Missing separate debuginfo for /lib64/ld-linux-x86-64.so.2.
+Try to install the hash file /usr/lib/debug/.build-id/62/429d699c6000d36d1a89b6a7def69e8ce8144a.debug
+Missing separate debuginfo for /lib64/libstdc++.so.6.
+Try to install the hash file /usr/lib/debug/.build-id/18/f3e825cdf1aa5bdb4cf3845d04c7dd7962cd24.debug
+Missing separate debuginfo for /lib64/libgcc_s.so.1.
+Try to install the hash file /usr/lib/debug/.build-id/7d/4235a17cb9325208546a9d570ef4c539578f80.debug
+Missing separate debuginfo for /lib64/libc.so.6.
+Try to install the hash file /usr/lib/debug/.build-id/16/9e9c77efa2e23950e429aa9b36a179832d8ae6.debug
+Missing separate debuginfo for /lib64/libm.so.6.
+Try to install the hash file /usr/lib/debug/.build-id/fa/4de248daa85617c4b4b9fbf7658aa2f752c221.debug
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.606s
+
+OK

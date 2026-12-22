@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Радар · Сетевой чат</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <form id="login" hidden>
+      <h1>Радар</h1>
+      <p>Чат в локальной сети</p>
+      <label>Ваш ID<input name="id" placeholder="1205" required maxlength="64" autofocus></label>
+      <label>Ник<input name="name" placeholder="Иван" required maxlength="64"></label>
+      <details>
+        <summary>Настройки сети</summary>
+        <label>Адрес рассылки<input name="broadcast" placeholder="255.255.255.255"></label>
+        <label>Локальный IP<input name="ip" placeholder="0.0.0.0"></label>
+      </details>
+      <button>Войти в чат</button>
+    </form>
+    <section id="chat" hidden>
+      <header><h1>Радар</h1><span id="me"></span><button id="logout">Выйти</button></header>
+      <aside>
+        <h2 id="online"></h2>
+        <div id="people"></div>
+      </aside>
+      <article>
+        <h2 id="title">Выберите собеседника</h2>
+        <div id="messages" role="log"></div>
+        <form id="compose">
+          <input id="message" placeholder="Сообщение" aria-label="Сообщение" maxlength="8192" required autocomplete="off">
+          <button>Отправить</button>
+        </form>
+      </article>
+    </section>
+    <div id="error" role="alert"></div>
+  </main>
+</body>
+</html>

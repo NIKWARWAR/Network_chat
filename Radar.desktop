@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Радар
+Comment=Чат в локальной сети
+Icon=internet-chat
+Exec=python3 "/home/daniil/educational practice/chat.py"
+Terminal=false
+Categories=Network;Chat;

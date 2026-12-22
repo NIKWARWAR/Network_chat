@@ -1,0 +1,44 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3f5f8; color: #202b3a; font: 16px/1.4 system-ui, sans-serif; }
+main { width: min(960px, 96%); margin: 5vh auto 0; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 23px; }
+h2 { font-size: 16px; }
+p, small, #me { color: #58667a; }
+small { display: block; margin-top: 4px; font-size: 13px; }
+input, button { padding: 10px 13px; border-radius: 6px; font: inherit; }
+input { width: 100%; min-width: 0; border: 1px solid #bdc7d5; }
+button { border: 0; background: #245bb7; color: white; cursor: pointer; }
+button:hover { background: #194792; }
+:disabled { opacity: .55; cursor: default; }
+#login, #chat { background: white; border: 1px solid #d7dee7; border-radius: 10px; overflow: hidden; }
+#login { max-width: 380px; margin: 12vh auto 0; padding: 28px; }
+label, details, #login button { display: block; margin-top: 18px; width: 100%; }
+label input { margin-top: 5px; }
+summary { color: #245bb7; cursor: pointer; }
+#chat:not([hidden]) { display: grid; grid-template-columns: 26% 1fr; grid-template-rows: auto 1fr; height: 84vh; height: 84dvh; }
+header, #compose { display: flex; align-items: center; gap: 12px; padding: 14px 18px; }
+header { grid-column: 1/-1; border-bottom: 1px solid #dde3eb; }
+#me { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#logout { background: #edf1f7; color: #234067; }
+aside, article { min-height: 0; min-width: 0; }
+aside { padding: 12px; overflow: auto; border-right: 1px solid #dde3eb; }
+aside h2 { margin: 6px 6px 14px; }
+#people button { text-align: left; width: 100%; background: white; color: inherit; overflow-wrap: anywhere; }
+#people button:hover, #people .active { background: #e6efff; }
+article { display: flex; flex-direction: column; }
+#title { padding: 16px 18px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#messages { flex: 1; overflow: auto; padding: 18px; background: #f6f8fb; }
+#messages div { width: fit-content; max-width: 82%; padding: 10px 14px; margin-bottom: 10px; border-radius: 9px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.incoming { background: white; border: 1px solid #dde3eb; }
+.outgoing { margin-left: auto; background: #dfebff; }
+#error { text-align: center; color: #aa2929; margin-top: 10px; overflow-wrap: anywhere; }
+@media (max-width: 650px) {
+  main { margin-top: 1vh; }
+  #chat:not([hidden]) { grid-template-columns: 100%; grid-template-rows: auto auto 1fr; height: 91dvh; }
+  aside { max-height: 155px; padding: 6px; border-bottom: 1px solid #dde3eb; }
+  aside h2 { margin: 4px; }
+  #people { display: flex; overflow: auto; }
+  #people button { min-width: 165px; }
+  header, #compose, #title { padding: 10px; }
+}

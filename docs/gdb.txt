@@ -1,0 +1,75 @@
+Breakpoint 1 at 0xa9a0: file src/network.cpp, line 169.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+ITTOP | 1205 | Ivan
+/list — кто онлайн
+/msg ID текст — отправить
+/help — помощь
+/exit — выйти
+[Switching to Thread 0x7ffff69336c0 (LWP 9922)]
+
+Thread 4 "radar" hit Breakpoint 1, TcpServer::serve_one (this=0x7fffffffdcc4, running=std::atomic<bool> = { true }, ack="ITTOP|1|ACK|1205|Ivan|\n") at src/network.cpp:169
+169	    auto packet = read_packet(incoming.get(), running);
+Num     Type           Disp Enb Address            What
+1       breakpoint     keep y   0x000055555555e9a0 in TcpServer::serve_one(std::atomic<bool> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) at src/network.cpp:169
+	stop only if client >= 0
+	breakpoint already hit 1 time
+  Id   Target Id                                Frame 
+  1    Thread 0x7ffff7f844c0 (LWP 9917) "radar" 0x00007ffff7b179cc in read () from /lib64/libc.so.6
+  2    Thread 0x7ffff79356c0 (LWP 9920) "radar" 0x00007ffff7ae98f5 in clock_nanosleep () from /lib64/libc.so.6
+  3    Thread 0x7ffff71346c0 (LWP 9921) "radar" 0x00007ffff7b173ef in poll () from /lib64/libc.so.6
+* 4    Thread 0x7ffff69336c0 (LWP 9922) "radar" TcpServer::serve_one (this=0x7fffffffdcc4, running=std::atomic<bool> = { true }, ack="ITTOP|1|ACK|1205|Ivan|\n") at src/network.cpp:169
+
+Thread 4 (Thread 0x7ffff69336c0 (LWP 9922) "radar"):
+#0  TcpServer::serve_one (this=0x7fffffffdcc4, running=std::atomic<bool> = { true }, ack="ITTOP|1|ACK|1205|Ivan|\n") at src/network.cpp:169
+#1  0x0000555555559ea9 in ChatApp::listen_tcp (this=0x7fffffffdc50) at src/chat.cpp:63
+#2  0x000055555555aa29 in operator() (__closure=0x55555557e608) at src/chat.cpp:123
+#3  0x000055555555bb9a in std::__invoke_impl<void, ChatApp::run()::<lambda()> >(std::__invoke_other, struct {...} &&) (__f=...) at /usr/include/c++/13/bits/invoke.h:61
+#4  0x000055555555bab7 in std::__invoke<ChatApp::run()::<lambda()> >(struct {...} &&) (__fn=...) at /usr/include/c++/13/bits/invoke.h:96
+#5  0x000055555555ba0c in std::thread::_Invoker<std::tuple<ChatApp::run()::<lambda()> > >::_M_invoke<0>(std::_Index_tuple<0>) (this=0x55555557e608) at /usr/include/c++/13/bits/std_thread.h:292
+#6  0x000055555555b9a8 in std::thread::_Invoker<std::tuple<ChatApp::run()::<lambda()> > >::operator()(void) (this=0x55555557e608) at /usr/include/c++/13/bits/std_thread.h:299
+#7  0x000055555555b94c in std::thread::_State_impl<std::thread::_Invoker<std::tuple<ChatApp::run()::<lambda()> > > >::_M_run(void) (this=0x55555557e600) at /usr/include/c++/13/bits/std_thread.h:244
+#8  0x00007ffff7d0cc93 in ?? () from /lib64/libstdc++.so.6
+#9  0x00007ffff7aa242f in ?? () from /lib64/libc.so.6
+#10 0x00007ffff7b24ba8 in ?? () from /lib64/libc.so.6
+
+Thread 3 (Thread 0x7ffff71346c0 (LWP 9921) "radar"):
+#0  0x00007ffff7b173ef in poll () from /lib64/libc.so.6
+#1  0x000055555555de6d in (anonymous namespace)::ready (descriptor=3, events=1) at src/network.cpp:34
+#2  0x000055555555e584 in UdpSocket::receive (this=0x7fffffffdcb0) at src/network.cpp:132
+#3  0x0000555555559a00 in ChatApp::listen_udp (this=0x7fffffffdc50) at src/chat.cpp:38
+#4  0x000055555555aa0b in operator() (__closure=0x55555557e4b8) at src/chat.cpp:122
+#5  0x000055555555bbd7 in std::__invoke_impl<void, ChatApp::run()::<lambda()> >(std::__invoke_other, struct {...} &&) (__f=...) at /usr/include/c++/13/bits/invoke.h:61
+#6  0x000055555555bb0a in std::__invoke<ChatApp::run()::<lambda()> >(struct {...} &&) (__fn=...) at /usr/include/c++/13/bits/invoke.h:96
+#7  0x000055555555ba38 in std::thread::_Invoker<std::tuple<ChatApp::run()::<lambda()> > >::_M_invoke<0>(std::_Index_tuple<0>) (this=0x55555557e4b8) at /usr/include/c++/13/bits/std_thread.h:292
+#8  0x000055555555b9c4 in std::thread::_Invoker<std::tuple<ChatApp::run()::<lambda()> > >::operator()(void) (this=0x55555557e4b8) at /usr/include/c++/13/bits/std_thread.h:299
+#9  0x000055555555b96c in std::thread::_State_impl<std::thread::_Invoker<std::tuple<ChatApp::run()::<lambda()> > > >::_M_run(void) (this=0x55555557e4b0) at /usr/include/c++/13/bits/std_thread.h:244
+#10 0x00007ffff7d0cc93 in ?? () from /lib64/libstdc++.so.6
+#11 0x00007ffff7aa242f in ?? () from /lib64/libc.so.6
+
+Thread 2 (Thread 0x7ffff79356c0 (LWP 9920) "radar"):
+#0  0x00007ffff7ae98f5 in clock_nanosleep () from /lib64/libc.so.6
+#1  0x00007ffff7afc123 in nanosleep () from /lib64/libc.so.6
+#2  0x000055555555c5b3 in std::this_thread::sleep_for<long, std::ratio<1l, 1000l> > (__rtime=std::chrono::duration = { 100ms }) at /usr/include/c++/13/bits/this_thread_sleep.h:80
+#3  0x00005555555597fd in ChatApp::broadcast (this=0x7fffffffdc50) at src/chat.cpp:27
+#4  0x000055555555a9ed in operator() (__closure=0x55555557e368) at src/chat.cpp:121
+#5  0x000055555555bc14 in std::__invoke_impl<void, ChatApp::run()::<lambda()> >(std::__invoke_other, struct {...} &&) (__f=...) at /usr/include/c++/13/bits/invoke.h:61
+#6  0x000055555555bb5d in std::__invoke<ChatApp::run()::<lambda()> >(struct {...} &&) (__fn=...) at /usr/include/c++/13/bits/invoke.h:96
+#7  0x000055555555ba64 in std::thread::_Invoker<std::tuple<ChatApp::run()::<lambda()> > >::_M_invoke<0>(std::_Index_tuple<0>) (this=0x55555557e368) at /usr/include/c++/13/bits/std_thread.h:292
+#8  0x000055555555b9e0 in std::thread::_Invoker<std::tuple<ChatApp::run()::<lambda()> > >::operator()(void) (this=0x55555557e368) at /usr/include/c++/13/bits/std_thread.h:299
+#9  0x000055555555b98c in std::thread::_State_impl<std::thread::_Invoker<std::tuple<ChatApp::run()::<lambda()> > > >::_M_run(void) (this=0x55555557e360) at /usr/include/c++/13/bits/std_thread.h:244
+#10 0x00007ffff7d0cc93 in ?? () from /lib64/libstdc++.so.6
+#11 0x00007ffff7aa242f in ?? () from /lib64/libc.so.6
+
+Thread 1 (Thread 0x7ffff7f844c0 (LWP 9917) "radar"):
+#0  0x00007ffff7b179cc in read () from /lib64/libc.so.6
+#1  0x00007ffff7a9a233 in _IO_file_underflow () from /lib64/libc.so.6
+#2  0x00007ffff7a9c54b in _IO_default_uflow () from /lib64/libc.so.6
+#3  0x00007ffff7a96d28 in getc () from /lib64/libc.so.6
+#4  0x00007ffff7d47c61 in __gnu_cxx::stdio_sync_filebuf<char, std::char_traits<char> >::underflow() () from /lib64/libstdc++.so.6
+#5  0x00007ffff7cf8919 in std::basic_istream<char, std::char_traits<char> >& std::getline<char, std::char_traits<char>, std::allocator<char> >(std::basic_istream<char, std::char_traits<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, char) () from /lib64/libstdc++.so.6
+#6  0x000055555555aca6 in ChatApp::run (this=0x7fffffffdc50) at src/chat.cpp:127
+#7  0x0000555555558ba0 in main (argc=5, argv=0x7fffffffde98) at src/main.cpp:31
+[Petr / 1206] Debug
+Работа завершена.
+[Inferior 1 (process 9917) exited normally]

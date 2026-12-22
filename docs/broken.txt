@@ -1,0 +1,16 @@
+test_broken (__main__.NetworkTests.test_broken) ... 
+Проверка 49500/UDP и 49500/TCP на 127.0.0.11
+Отправлено UDP и TCP, нет ответа TCP: b''
+Отправлено UDP и TCP, нет ответа TCP: b'garbage'
+Отправлено UDP и TCP, нет ответа TCP: b'ITTOP|1|HELLO|1205'
+TCP без LF: сервер закрыл соединение без ACK
+Онлайн: 0
+[Test / 1206] Still working
+Ответ: ITTOP|1|ACK|1205_1|Ivan|
+PID 10055: /exit, код 0, 0.114 с
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.306s
+
+OK
